@@ -31,6 +31,8 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'daphne',
+    'channels',
     'corsheaders',
     'django.contrib.admin',
     'django.contrib.auth',
@@ -39,9 +41,10 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     
-    'venues',
     'rest_framework',
-		
+    'venues',
+    
+
 ]
 
 MIDDLEWARE = [
@@ -56,6 +59,7 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'hospitalityapp.urls'
+
 
 TEMPLATES = [
     {
@@ -74,6 +78,14 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'hospitalityapp.wsgi.application'
 
+ASGI_APPLICATION = "hospitalityapp.asgi.application"
+
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels.layers.InMemoryChannelLayer",
+    },
+}
+
 
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
@@ -85,13 +97,13 @@ DATABASES = {
     }
 }
 
-#Allow your React app (recommended):
+# Allow your React app (recommended):
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
 ]
 
-#For development only, you can allow all origins
-#CORS_ALLOW_ALL_ORIGINS = True
+# For development only, you can allow all origins
+# CORS_ALLOW_ALL_ORIGINS = True
 
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
